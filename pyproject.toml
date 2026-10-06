@@ -7,12 +7,14 @@ requires-python = ">=3.14"
 dependencies = [
   "boto3>=1.43.95",
   "django>=6.1",
+  "django-rq>=4.2.0",
   "django-storages>=1.14.6",
   "djangorestframework>=3.18.0",
   "dotenv>=0.9.9",
   "drf-spectacular>=0.30.0",
   "psycopg2>=2.9.12",
   "pydantic>=2.13.4",
+  "pymediainfo>=7.0.1",
   "redis>=8.1.0",
   "requests>=2.34.2",
 ]

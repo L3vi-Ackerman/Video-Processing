@@ -21,6 +21,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "django_rq",
     "video",
 ]
 
@@ -68,6 +69,15 @@ DATABASES = {
     }
 }
 
+
+RQ_QUEUES = {
+    "default": {
+        "HOST": os.getenv("REDIS_HOST"),
+        "PORT": os.getenv("REDIS_PORT"),
+        "DB": 0,
+        "PASSWORD": os.getenv("REDIS_PASSWORD"),
+    }
+}
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
