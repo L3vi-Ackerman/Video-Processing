@@ -16,7 +16,7 @@ class Video(AbstractBaseModel):
         blank=False,
     )
 
-    meta_data = models.JSONField(
+    metadata = models.JSONField(
         default=dict,
         null=True,
         blank=True,

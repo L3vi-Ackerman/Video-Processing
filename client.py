@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-def _retrieve_url():
+def _retrieve_upload_url():
     response = requests.post(
         f"{os.getenv('API_BASE_URL')}/video/upload/",
         data={"name": "cartoon"},
@@ -46,6 +46,6 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    upload_url = _retrieve_url()
+    upload_url = _retrieve_upload_url()
 
     _upload_video(args.fileName, upload_url)
