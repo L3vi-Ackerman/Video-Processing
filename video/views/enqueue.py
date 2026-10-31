@@ -8,7 +8,7 @@ from video.services import VideoProcessingPipeline
 
 @job
 def process_video(id: str):
-    _service = VideoProcessingPipeline(id=id, video_path="video.mp4")
+    _service = VideoProcessingPipeline(id=id)
     _service.start()
 
 
@@ -22,7 +22,7 @@ class EnqueueVideoView(APIView):
                 status=status.HTTP_404_NOT_FOUND,
             )
 
-        process_video.delay(id=pk)
+        process_video.delay(id=video.id)
 
         return Response(
             {"status": "_queued"},
